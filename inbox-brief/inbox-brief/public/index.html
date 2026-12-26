@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbox Brief</title>
+<meta name="description" content="Sign in with Outlook and get a short summary of the emails that matter.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Inbox Brief</a>
+  <div id="account" hidden>
+    <span id="email"></span>
+    <button id="logout" class="quiet">Sign out</button>
+  </div>
+</header>
+
+<p id="notice" role="alert" hidden></p>
+
+<section id="welcome" class="blue" hidden>
+  <div>
+    <h1>The emails that matter, in a minute</h1>
+    <p>Sign in with Outlook. AI reads your recent inbox, picks out what is important and tells you what needs a reply.</p>
+    <a class="button" href="/auth/login">Sign in with Microsoft</a>
+    <p class="small">Read-only access. This site cannot send, move or delete your mail, and it does not save it.</p>
+  </div>
+</section>
+
+<section id="controls" class="blue" hidden>
+  <form id="form">
+    <h1 id="hello">Your briefing</h1>
+    <fieldset>
+      <legend>Look back</legend>
+      <label><input type="radio" name="days" value="1" checked><span>24 hours</span></label>
+      <label><input type="radio" name="days" value="3"><span>3 days</span></label>
+      <label><input type="radio" name="days" value="7"><span>7 days</span></label>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="unread"> Unread only</label>
+    <label class="wide" for="priorities">What matters to you (optional)
+      <input id="priorities" maxlength="500" placeholder="My manager, the school, anything about the lease">
+    </label>
+    <button id="run" class="button">Summarize my inbox</button>
+  </form>
+</section>
+
+<main id="brief" aria-live="polite"></main>
+
+<section id="how" hidden>
+  <h2>What happens to your email</h2>
+  <dl>
+    <div><dt>Read</dt><dd>Up to 50 recent inbox messages are fetched from Microsoft when you press the button. Nothing runs in the background.</dd></div>
+    <div><dt>Summarized</dt><dd>Their text is sent to Anthropic's Claude AI to write the summary. Attachments are not opened.</dd></div>
+    <div><dt>Gone</dt><dd>This site keeps no copy of your messages or the summary. Signing out ends your session here.</dd></div>
+  </dl>
+</section>
+
+<footer>AI can miss things or get them wrong. Check the original email before you act.</footer>
+<script src="/app.js"></script>
+</body>
+</html>
